@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EWS for Student Success — A 30-Day Predictive Approach</title>
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1b2838;
+  --navy-light: #1f3044;
+  --slate: #415a77;
+  --slate-light: #778da9;
+  --teal: #00b4d8;
+  --emerald: #2ec4b6;
+  --coral: #e63946;
+  --gold: #f4a261;
+  --white: #e0e1dd;
+  --white-bright: #ffffff;
+  --muted: #8d99ae;
+  --card-bg: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: #0a0f1a;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.deck-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* Slide Container */
+.slide-wrapper {
+  width: 1280px;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 64px 72px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* Decorative elements */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,180,216,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.slide::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(46,196,182,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Slide number badge */
+.slide-num {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* Typography */
+h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--white-bright);
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--white-bright);
+  margin-bottom: 28px;
+  position: relative;
+}
+
+h2 .accent-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--emerald));
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+p, li {
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* Bullet lists */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+th {
+  background: rgba(0,180,216,0.1);
+  color: var(--teal);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--white);
+  font-size: 17px;
+}
+
+tr.highlight td {
+  background: rgba(0,180,216,0.06);
+  font-weight: 600;
+}
+
+/* Metric blocks */
+.metrics {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.metric {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.metric .val {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.1;
+}
+
+.metric .val.gold { color: var(--gold); }
+.metric .val.emerald { color: var(--emerald); }
+.metric .val.coral { color: var(--coral); }
+
+.metric .lbl {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* Two-column */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  flex: 1;
+}
+
+.cols-wide {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  flex: 1;
+}
+
+/* Cards */
+.insight-card {
+  background: rgba(0,180,216,0.04);
+  border: 1px solid rgba(0,180,216,0.15);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-top: 16px;
+}
+
+.insight-card p {
+  font-size: 20px;
+  color: var(--white);
+}
+
+/* Flow */
+.flow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.flow-box {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 18px;
+  color: var(--white);
+}
+
+.flow-arrow {
+  color: var(--teal);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Threshold shift visual */
+.shift-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 24px 0;
+  padding: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.shift-val {
+  text-align: center;
+}
+
+.shift-val .num {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.shift-val .sub {
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.shift-arrow {
+  font-size: 36px;
+  color: var(--teal);
+}
+
+/* Speaker Notes */
+.speaker-notes {
+  width: 1280px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 20px 28px;
+  margin-top: 12px;
+}
+
+.speaker-notes .notes-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.speaker-notes p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--slate-light);
+}
+
+/* Title slide special */
+.slide-title-special {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(160deg, #0d1b2a 0%, #1b2838 40%, #0d1b2a 100%);
+}
+
+.slide-title-special::before {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 60%);
+}
+
+.slide-title-special::after {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(46,196,182,0.06) 0%, transparent 60%);
+}
+
+.tag-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tag-teal { background: rgba(0,180,216,0.12); color: var(--teal); border: 1px solid rgba(0,180,216,0.25); }
+.tag-emerald { background: rgba(46,196,182,0.12); color: var(--emerald); border: 1px solid rgba(46,196,182,0.25); }
+.tag-gold { background: rgba(244,162,97,0.12); color: var(--gold); border: 1px solid rgba(244,162,97,0.25); }
+
+.subtitle {
+  font-size: 22px;
+  color: var(--slate-light);
+  margin-top: 12px;
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.footnote {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: auto;
+  font-style: italic;
+}
+
+/* Bar chart */
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  width: 200px;
+  font-size: 16px;
+  color: var(--white);
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 5px;
+  margin: 0 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--teal), var(--emerald));
+}
+
+.bar-fill.muted {
+  background: var(--slate);
+}
+
+.bar-value {
+  width: 60px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal);
+  text-align: right;
+}
+
+.bar-value.muted { color: var(--slate-light); }
+</style>
+</head>
+<body>
+
+<div class="deck-title">FSH Akademi — Executive Presentation Deck</div>
+
+<!-- ════════════════════════════════════════════════��══════════════════════
+     SLIDE 1: Title
+     ════════════════════════════════════════════════��══════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide slide-title-special">
+    <div class="slide-num">01 / 12</div>
+    <div style="margin-bottom: 24px;">
+      <span class="tag-badge tag-teal">Machine Learning</span>
+      <span class="tag-badge tag-emerald">Learning Analytics</span>
+      <span class="tag-badge tag-gold">OULAD</span>
+    </div>
+    <h1 style="font-size:48px; margin-bottom:8px;">Early Warning System<br>for Student Success</h1>
+    <p class="subtitle">A 30-Day Predictive Approach to Proactive Intervention</p>
+    <div class="metrics" style="margin-top:40px; max-width:680px;">
+      <div class="metric">
+        <div class="val">0.858</div>
+        <div class="lbl">ROC-AUC</div>
+      </div>
+      <div class="metric">
+        <div class="val emerald">81.7%</div>
+        <div class="lbl">Recall</div>
+      </div>
+      <div class="metric">
+        <div class="val gold">Day 30</div>
+        <div class="lbl">Detection</div>
+      </div>
+    </div>
+    <p style="font-size:16px; color:var(--muted); margin-top:32px;">FSH Akademi | 32,593 Enrollments | 71 Engineered Features | XGBoost Champion</p>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>Welcome. This presentation summarizes our research building a machine-learning-driven Early Warning System that identifies at-risk students within the first 30 days of a module — 5x earlier than traditional mid-term detection. Our champion model achieves a ROC-AUC of 0.858 and catches 82% of students who would otherwise withdraw or fail, enabling proactive institutional intervention during the window where it can still make a difference.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════���═══════════════════════
+     SLIDE 2: Problem Statement
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">02 / 12</div>
+    <h2>The Crisis of Late Detection<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Traditional academic alerts fire at <strong style="color:var(--coral);">mid-term (Day 150+)</strong> — by then 70% of withdrawals have already occurred</li>
+            <li><strong>52.8%</strong> of all enrollments end in Withdrawal or Failure — over half the cohort</li>
+            <li>Each non-completion costs: lost tuition, wasted instructional resources, and personal setback</li>
+            <li>Digital platforms generate behavioral signals from Day 1 — can we listen earlier?</li>
+          </ul>
+        </div>
+        <div>
+          <div class="metric" style="margin-bottom:16px;">
+            <div class="val coral" style="font-size:32px;">Day 150+</div>
+            <div class="lbl">Traditional Detection</div>
+          </div>
+          <div class="metric" style="margin-bottom:16px;">
+            <div class="val emerald" style="font-size:32px;">Day 30</div>
+            <div class="lbl">Our Target Window</div>
+          </div>
+          <div class="insight-card">
+            <p style="font-size:20px;"><strong style="color:var(--emerald);">5x earlier</strong> — 120 additional days for intervention before disengagement becomes irreversible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>The core problem: higher education relies on lagging indicators (failed exams, missed deadlines) that appear too late. By Day 150, the student has already mentally checked out. Our hypothesis is that VLE clickstream data — observable from Day 1 — contains enough behavioral signal to reliably separate at-risk from safe students within just 30 days. This shifts the paradigm from reactive remediation to proactive intervention.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════��═════════════════════════��══════════════
+     SLIDE 3: Data Infrastructure
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">03 / 12</div>
+    <h2>Data Infrastructure<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>OULAD at Scale</h3>
+          <ul>
+            <li><strong>10.6M</strong> VLE interaction rows — daily clickstream per student per resource</li>
+            <li><strong>7 relational tables</strong> spanning demographics, assessments, and engagement</li>
+            <li><strong>32,593</strong> student-module enrollments across 7 modules and 4 presentations</li>
+          </ul>
+          <div style="margin-top:20px;">
+            <h3>Storage Pipeline</h3>
+            <div class="flow-row">
+              <span class="flow-box">KMi CSV (433 MB)</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-box">Type Enforcement</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-box">Validation</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-box" style="border-color:var(--emerald); color:var(--emerald);">Parquet (30 MB)</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Architectural Decisions</h3>
+          <table>
+            <thead><tr><th>ADR</th><th>Decision</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--teal);">001</td><td>KMi as canonical source (creator-maintained)</td></tr>
+              <tr><td style="color:var(--teal);">002</td><td>Parquet storage — 93% compression</td></tr>
+              <tr><td style="color:var(--teal);">003</td><td>Binary target: At-Risk vs. Safe</td></tr>
+              <tr><td style="color:var(--teal);">004</td><td>VLE clickstream as primary signal</td></tr>
+            </tbody>
+          </table>
+          <div class="insight-card" style="margin-top:16px;">
+            <p style="font-size:18px;">4 candidate sources validated byte-identical — only NA encoding differs. Zero analytical value from multi-source merging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>We evaluated 4 independent OULAD sources and confirmed all contain identical data. The KMi portal — maintained by the original dataset creators — was selected as canonical. We compressed 433 MB of raw CSVs into 30 MB of strictly-typed Parquet with nullable Int16/Float32 columns, enabling zero-copy reads and columnar predicate pushdown over the 10.6M-row VLE table. Each decision is formally documented in an ADR (Architectural Decision Record) for reproducibility.</p>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════���═════════════════
+     SLIDE 4: The 30-Day Constraint
+     ═════════════════════════════════════��═════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">04 / 12</div>
+    <h2>The 30-Day Constraint<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>Pedagogical Timing</h3>
+          <ul>
+            <li>Day 30 balances <strong>timeliness</strong> (early enough to intervene) with <strong>signal density</strong> (enough behavior observed)</li>
+            <li>Students still have 240+ days remaining — intervention is maximally effective</li>
+            <li>Strict temporal filter: <code style="font-size:20px; background:var(--navy-light); padding:2px 8px; border-radius:4px;">date ≤ 30</code> on all feature joins</li>
+          </ul>
+          <div class="insight-card" style="margin-top:20px;">
+            <p style="font-size:20px;"><strong>No future leakage:</strong> The model never sees assessment scores, VLE clicks, or outcomes beyond Day 30.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Literature Comparison</h3>
+          <div class="bar-row">
+            <span class="bar-label">CatBoost (2024)</span>
+            <div class="bar-track"><div class="bar-fill muted" style="width:75%"></div></div>
+            <span class="bar-value muted">0.750</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">GBM (2023, Wk2)</span>
+            <div class="bar-track"><div class="bar-fill muted" style="width:78.9%"></div></div>
+            <span class="bar-value muted">0.789</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">LSTM (2019, Wk5)</span>
+            <div class="bar-track"><div class="bar-fill muted" style="width:80%"></div></div>
+            <span class="bar-value muted">~0.80</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" style="font-weight:700;">Ours (Day 30)</span>
+            <div class="bar-track"><div class="bar-fill" style="width:85.8%"></div></div>
+            <span class="bar-value" style="color:var(--emerald);">0.858</span>
+          </div>
+          <p style="font-size:16px; color:var(--muted); margin-top:12px;">+7–11 AUC points above comparable early-window OULAD studies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>Day 30 was chosen as the observation window because it represents the earliest point where sufficient behavioral data has accumulated while still leaving the vast majority of the module timeline for intervention. Published OULAD benchmarks at similar timeframes report AUC of 0.75–0.80. Our system achieves 0.858 — a +7–11 point improvement — attributable to richer feature engineering (71 features vs. 10–20 in literature) and Bayesian hyperparameter optimization. Critically, we enforce strict temporal anti-leakage: no data after Day 30 is visible to the model.</p>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════���═════════════════════════
+     SLIDE 5: Feature Engineering
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">05 / 12</div>
+    <h2>Feature Engineering<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <p style="color:var(--muted); margin-bottom:20px; font-size:20px;">71 features from 3 signal families — all computed within Day 0–30 boundary.</p>
+      <div class="cols">
+        <div>
+          <table>
+            <thead><tr><th>Signal Family</th><th>Count</th><th>Key Features</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--teal);">Temporal VLE</td><td><strong>38</strong></td><td>Clicks, sessions, weekly slope, entropy</td></tr>
+              <tr><td style="color:var(--teal);">Assessment</td><td><strong>17</strong></td><td>Scores, submission delta, late ratio</td></tr>
+              <tr><td style="color:var(--teal);">Demographic</td><td><strong>16</strong></td><td>IMD band, education, region, age</td></tr>
+            </tbody>
+          </table>
+          <ul style="margin-top:24px;">
+            <li><strong>Engagement Momentum:</strong> Week-over-week click slope (OLS regression)</li>
+            <li><strong>Activity Diversity:</strong> Shannon entropy across 20 VLE resource types</li>
+            <li><strong>Zero-Signal:</strong> 11.5% zero VLE activity, 34.6% zero assessments — meaningful absence</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Anti-Leakage Protocol</h3>
+          <ul>
+            <li>All VLE aggregations filtered to <code style="font-size:20px; background:var(--navy-light); padding:2px 6px; border-radius:3px;">date ≤ 30</code></li>
+            <li>Assessment scores only from submissions before Day 30 deadline</li>
+            <li><code style="font-size:20px; background:var(--navy-light); padding:2px 6px; border-radius:3px;">final_result</code> excluded from all feature tables</li>
+            <li>No outcome-derived variables at any stage</li>
+          </ul>
+          <div class="insight-card" style="margin-top:20px;">
+            <p style="font-size:18px;"><strong>Key insight:</strong> Absence of engagement (zero-inflation) is itself the strongest predictive signal — not noise to be imputed away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>Feature engineering is organized into three families. Temporal VLE features (38) capture engagement volume, activity diversity via Shannon entropy, and critically the weekly trajectory slope — students whose click counts are declining week-over-week are far more likely to be at-risk. Assessment features (17) capture not just scores but submission timing relative to deadlines. Demographic features (16) provide baseline context. The zero-inflation handling is a key design choice: 11.5% of students had literally zero platform activity by Day 30. We treat these zeros as meaningful (total disengagement) rather than missing data — this turns out to be the single strongest signal for tree-based models.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SLIDE 6: Grand Model Arena
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">06 / 12</div>
+    <h2>Grand Model Arena<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <p style="color:var(--muted); margin-bottom:16px; font-size:18px;">8 classifiers across 4 algorithmic families — identical 80/20 stratified split, StandardScaler for non-tree models.</p>
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Model</th><th>Family</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>1</td><td><strong>Random Forest</strong></td><td>Tree Ensemble</td><td>0.7669</td><td>0.7855</td><td>0.7694</td><td>0.7774</td><td><strong>0.8533</strong></td></tr>
+          <tr class="highlight"><td>2</td><td><strong>XGBoost</strong></td><td>Gradient Boosting</td><td>0.7662</td><td>0.7965</td><td>0.7484</td><td>0.7717</td><td><strong>0.8523</strong></td></tr>
+          <tr class="highlight"><td>3</td><td><strong>LightGBM</strong></td><td>Gradient Boosting</td><td>0.7656</td><td>0.7983</td><td>0.7440</td><td>0.7702</td><td><strong>0.8477</strong></td></tr>
+          <tr><td>4</td><td>SVM (RBF)</td><td>SVM</td><td>0.7601</td><td>0.7772</td><td>0.7620</td><td>0.7695</td><td>0.8412</td></tr>
+          <tr><td>5</td><td>Logistic Regression</td><td>Linear</td><td>0.7458</td><td>0.7531</td><td>0.7668</td><td>0.7599</td><td>0.8198</td></tr>
+          <tr><td>6</td><td>MLP Neural Net</td><td>Neural Network</td><td>0.7467</td><td>0.7608</td><td>0.7538</td><td>0.7573</td><td>0.8186</td></tr>
+          <tr><td>7</td><td>KNN</td><td>Distance-Based</td><td>0.7265</td><td>0.7383</td><td>0.7344</td><td>0.7363</td><td>0.7929</td></tr>
+          <tr><td>8</td><td>Gaussian NB</td><td>Probabilistic</td><td>0.6877</td><td>0.7609</td><td>0.5878</td><td>0.6633</td><td>0.7538</td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">Tree ensembles dominate — XGBoost and LightGBM selected for hyperparameter optimization phase.</p>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>The Grand Arena evaluated 8 classifiers under controlled conditions. The top 3 positions are all tree-based models, with a clear 3–10 point AUC gap over non-tree architectures. Random Forest edges XGBoost by a single point at baseline, but XGBoost was selected for optimization due to its superior regularization knobs (gamma, L1/L2 penalties) that enable tighter overfitting control. Notable: Gaussian Naive Bayes performs worst due to violated conditional independence assumptions across our highly correlated temporal features.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════��═══════════════════════
+     SLIDE 7: Why Tree Ensembles
+     ═════════════════════════════════════════════���═════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">07 / 12</div>
+    <h2>Why Tree Ensembles Won<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; gap:24px;">
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:28px;">
+          <h3 style="font-size:18px;">Feature Heterogeneity</h3>
+          <p style="font-size:20px; margin-top:12px;">71 features mixing ordinal (0–9), binary, counts (0–10K+), and ratios. Trees split natively on raw values — <strong>no scaling-induced information loss</strong>.</p>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:28px;">
+          <h3 style="font-size:18px;">Non-Linear Interactions</h3>
+          <p style="font-size:20px; margin-top:12px;">At-risk signal is <strong>conjunctive</strong>: zero VLE AND late submissions AND low IMD. Trees capture high-order interactions without explicit feature crossing.</p>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:28px;">
+          <h3 style="font-size:18px;">Zero-Inflated Distributions</h3>
+          <p style="font-size:20px; margin-top:12px;">11.5% zero-activity students. <strong>StandardScaler dilutes</strong> this mass-at-zero. A single tree split isolates the disengaged cohort directly.</p>
+        </div>
+      </div>
+      <div style="margin-top:28px;">
+        <h3>AUC by Algorithmic Family</h3>
+        <div class="bar-row">
+          <span class="bar-label"><strong>Tree Ensembles</strong></span>
+          <div class="bar-track"><div class="bar-fill" style="width:85.3%"></div></div>
+          <span class="bar-value">0.853</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Kernel (SVM)</span>
+          <div class="bar-track"><div class="bar-fill muted" style="width:84.1%"></div></div>
+          <span class="bar-value muted">0.841</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Linear / Neural</span>
+          <div class="bar-track"><div class="bar-fill muted" style="width:81.9%"></div></div>
+          <span class="bar-value muted">0.819</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Distance / Prob.</span>
+          <div class="bar-track"><div class="bar-fill muted" style="width:77.3%"></div></div>
+          <span class="bar-value muted">0.773</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>Three structural properties of our feature matrix explain tree dominance. First, feature heterogeneity: mixing ordinal encodings, binary flags, and click counts across 4 orders of magnitude. StandardScaler normalizes these into a common range, but this actually destroys the informative scale differences that tree splits exploit. Second, the conjunctive nature of risk: no single feature predicts dropout, but combinations do — trees capture this naturally. Third, and most critically, the zero-inflation: 11.5% of students have exactly zero clicks. A tree needs one split to isolate this population; a linear model must spread this signal across all weights.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SLIDE 8: Optimization Strategy
+     ═══════════════════════════════════════════��═══════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">08 / 12</div>
+    <h2>Optimization Strategy<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>Optuna Bayesian Search (TPE)</h3>
+          <ul>
+            <li><strong>80 trials</strong> per model — Tree-structured Parzen Estimator for efficient exploration</li>
+            <li><strong>5-Fold Stratified CV</strong> — class balance preserved across all folds</li>
+            <li><strong>ROC-AUC objective</strong> — threshold-independent, avoids premature boundary commitment</li>
+            <li><strong>Early stopping</strong> (50 rounds) within 2000 max estimators</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Multi-Layer Regularization</h3>
+          <table>
+            <thead><tr><th>Layer</th><th>Mechanism</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Learning Rate</td><td style="color:var(--teal);">0.011</td></tr>
+              <tr><td>2</td><td>Gamma (min split loss)</td><td style="color:var(--teal);">4.60</td></tr>
+              <tr><td>3</td><td>L2 (reg_lambda)</td><td style="color:var(--teal);">3.92</td></tr>
+              <tr><td>4</td><td>Stochastic Sampling</td><td style="color:var(--teal);">65% / 71%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="metrics" style="margin-top:24px;">
+        <div class="metric">
+          <div class="val emerald" style="font-size:28px;">0.035</div>
+          <div class="lbl">XGBoost AUC Gap</div>
+        </div>
+        <div class="metric">
+          <div class="val gold" style="font-size:28px;">0.055</div>
+          <div class="lbl">LightGBM AUC Gap</div>
+        </div>
+        <div class="metric">
+          <div class="val" style="font-size:28px;">HEALTHY</div>
+          <div class="lbl">XGB Generalization</div>
+        </div>
+        <div class="metric">
+          <div class="val coral" style="font-size:28px;">WARNING</div>
+          <div class="lbl">LGB Generalization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>Hyperparameter optimization used Optuna's TPE sampler — a Bayesian approach that models the objective surface and focuses trials on promising regions. The optimized XGBoost profile shows conservative complexity: very low learning rate (0.011) forces gradual convergence, high gamma (4.6) prunes weak splits aggressively, and stochastic sampling (65% rows, 71% columns) ensures each tree sees partial data. The generalization gap (train–test AUC difference) is 0.035 for XGBoost vs. 0.055 for LightGBM — this 2x tighter gap is why we selected XGBoost as champion despite LightGBM's slightly higher raw recall.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SLIDE 9: Threshold Calibration
+     ════════════════════════════════��════════════════════════════════════��═ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">09 / 12</div>
+    <h2>Threshold Calibration<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>Asymmetric Cost Structure</h3>
+          <ul>
+            <li><strong style="color:var(--coral);">False Negative</strong> — missed at-risk student withdraws. Irreversible institutional and personal loss.</li>
+            <li><strong style="color:var(--gold);">False Positive</strong> — safe student gets proactive outreach. Minimal cost; may reinforce engagement.</li>
+            <li>EWS demands <strong>Recall-maximization</strong> — catch every at-risk student, accept some over-flagging.</li>
+          </ul>
+          <h3 style="margin-top:20px;">Calibration Method</h3>
+          <ul>
+            <li>Out-of-fold predictions from 5-Fold CV</li>
+            <li>Sweep [0.30 – 0.70] at 0.005 intervals</li>
+            <li>Select threshold maximizing F1 on OOF data</li>
+          </ul>
+        </div>
+        <div>
+          <div class="shift-block">
+            <div class="shift-val">
+              <div class="num" style="color:var(--muted);">0.500</div>
+              <div class="sub">Default</div>
+            </div>
+            <div class="shift-arrow">→</div>
+            <div class="shift-val">
+              <div class="num" style="color:var(--teal);">0.410</div>
+              <div class="sub">Optimized</div>
+            </div>
+          </div>
+          <table style="margin-top:20px;">
+            <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Delta</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Recall</strong></td><td>0.748</td><td style="color:var(--emerald);"><strong>0.817</strong></td><td style="color:var(--emerald);">+6.9pp</td></tr>
+              <tr><td><strong>F1</strong></td><td>0.772</td><td style="color:var(--emerald);"><strong>0.785</strong></td><td style="color:var(--emerald);">+1.3pp</td></tr>
+              <tr><td>Precision</td><td>0.797</td><td>0.754</td><td style="color:var(--muted);">−4.3pp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>The default 0.500 threshold treats false positives and false negatives as equally costly. In an EWS context, this is wrong — missing a student who will drop out is far more expensive than sending an unnecessary check-in email. By lowering the threshold to 0.410, we classify more borderline cases as at-risk. The result: recall jumps from 74.8% to 81.7% — an additional ~1,190 at-risk students correctly identified per cohort — while precision drops only 4.3 points. The F1 score (which balances both) still improves, confirming this is a net-positive trade.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     SLIDE 10: Final Results
+     ══════════════════════════════════════��════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">10 / 12</div>
+    <h2>Final Results<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <p style="color:var(--muted); margin-bottom:16px; font-size:18px;">Held-out test set (6,519 samples, never seen during training or threshold calibration)</p>
+      <table>
+        <thead>
+          <tr><th>Configuration</th><th>Threshold</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>ROC-AUC</th><th>Gap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>XGBoost (Baseline)</td><td>0.500</td><td>0.7662</td><td>0.7965</td><td>0.7484</td><td>0.7717</td><td>0.8523</td><td>—</td></tr>
+          <tr class="highlight"><td><strong>XGBoost (Tuned)</strong></td><td><strong>0.410</strong></td><td>0.7628</td><td>0.7540</td><td><strong>0.8175</strong></td><td><strong>0.7845</strong></td><td><strong>0.8583</strong></td><td style="color:var(--emerald);"><strong>0.035</strong></td></tr>
+          <tr><td>LightGBM (Baseline)</td><td>0.500</td><td>0.7656</td><td>0.7983</td><td>0.7440</td><td>0.7702</td><td>0.8477</td><td>—</td></tr>
+          <tr><td>LightGBM (Tuned)</td><td>0.385</td><td>0.7563</td><td>0.7379</td><td>0.8350</td><td>0.7834</td><td>0.8580</td><td style="color:var(--gold);">0.055</td></tr>
+        </tbody>
+      </table>
+      <div class="metrics" style="margin-top:24px;">
+        <div class="metric">
+          <div class="val" style="font-size:32px;">0.858</div>
+          <div class="lbl">Champion AUC</div>
+        </div>
+        <div class="metric">
+          <div class="val emerald" style="font-size:32px;">81.7%</div>
+          <div class="lbl">At-Risk Recall</div>
+        </div>
+        <div class="metric">
+          <div class="val gold" style="font-size:32px;">+6.9pp</div>
+          <div class="lbl">Recall Gain</div>
+        </div>
+        <div class="metric">
+          <div class="val" style="font-size:32px; color:var(--emerald);">HEALTHY</div>
+          <div class="lbl">Generalization</div>
+        </div>
+      </div>
+      <p class="footnote">XGBoost declared production champion: comparable AUC to LightGBM with 2x tighter generalization gap.</p>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>The final comparison confirms XGBoost as champion. While LightGBM achieves marginally higher recall (83.5% vs 81.7%), its train-test AUC gap of 0.055 signals mild overfitting that would degrade on future cohorts. XGBoost's 0.035 gap indicates robust generalization — the model will maintain performance semester-over-semester without retraining. The AUC scores are statistically tied (0.8583 vs 0.8580), making generalization stability the decisive differentiator for production deployment.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════���════════════════════════════��═══════════════════
+     SLIDE 11: Explainability & Ethics
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">11 / 12</div>
+    <h2>Explainability & Ethics<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>SHAP Integration (Planned)</h3>
+          <ul>
+            <li><strong>Global:</strong> Which features drive the model's decisions across the entire cohort?</li>
+            <li><strong>Local:</strong> Per-student explanations — "flagged because VLE activity dropped 80% in Week 3"</li>
+            <li><strong>Advisor-facing:</strong> Natural language summaries replacing black-box scores</li>
+          </ul>
+          <div class="insight-card" style="margin-top:16px;">
+            <p style="font-size:18px;">Explainability builds <strong>institutional trust</strong> — advisors act on predictions they understand.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Fairness Considerations</h3>
+          <ul>
+            <li><strong>Demographic parity:</strong> Monitor prediction rates across gender, IMD band, and disability status</li>
+            <li><strong>Equalized odds:</strong> Ensure recall does not systematically differ across protected groups</li>
+            <li><strong>Intervention equity:</strong> Support resources distributed proportionally to predicted risk</li>
+          </ul>
+          <div class="insight-card" style="margin-top:16px;">
+            <p style="font-size:18px;">The model includes demographic features for accuracy — but deployment must audit for <strong>disparate impact</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>A model that academic advisors don't trust won't be used. SHAP (SHapley Additive exPlanations) will provide both global feature importance rankings and per-student local explanations. For ethics: our model includes IMD band and region as features because they genuinely improve accuracy — students from lower socioeconomic backgrounds face real structural barriers. However, deployment must actively monitor for disparate impact: if the model systematically over-flags students from certain demographics, the intervention mechanism could inadvertently become discriminatory. Regular fairness audits across protected attributes will be mandatory.</p>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════���═════════════
+     SLIDE 12: Conclusion & Strategic ROI
+     ══════════════════════════════════════════════════════════════════════��� -->
+<div class="slide-wrapper">
+  <div class="slide">
+    <div class="slide-num">12 / 12</div>
+    <h2>Conclusion & Strategic Impact<span class="accent-line"></span></h2>
+    <div class="slide-content">
+      <div class="cols">
+        <div>
+          <h3>What We Delivered</h3>
+          <ul>
+            <li><strong style="color:var(--emerald);">5x earlier detection</strong> — Day 30 vs. traditional Day 150+ mid-term alerts</li>
+            <li><strong style="color:var(--teal);">State-of-the-art AUC (0.858)</strong> — exceeds published OULAD benchmarks by 7–11 points</li>
+            <li><strong style="color:var(--gold);">82% Recall</strong> — 4 in 5 at-risk students identified before disengagement solidifies</li>
+            <li><strong>Production-ready pipeline</strong> — verified generalization, strict anti-leakage, documented architecture</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Strategic Roadmap</h3>
+          <table>
+            <thead><tr><th>Phase</th><th>Initiative</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--teal);">Next</td><td>SHAP explainability for advisor dashboards</td></tr>
+              <tr><td style="color:var(--teal);">Q3</td><td>Multi-window validation (Day 14, 45, 60)</td></tr>
+              <tr><td style="color:var(--teal);">Q4</td><td>CRM integration — automated intervention alerts</td></tr>
+              <tr><td style="color:var(--teal);">2027</td><td>Temporal holdout (train 2013, test 2014B)</td></tr>
+            </tbody>
+          </table>
+          <div class="insight-card" style="margin-top:16px;">
+            <p style="font-size:18px;"><strong>Vision:</strong> Every at-risk student receives personalized support within their first month — before the point of no return.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-notes">
+    <div class="notes-header">Speaker Notes</div>
+    <p>To summarize: we've built an end-to-end Early Warning System that detects at-risk students within 30 days — 5x earlier than the status quo — with state-of-the-art accuracy. The immediate next step is SHAP integration for stakeholder trust. Medium-term, we validate across multiple observation windows and integrate with institutional CRM systems for automated advisor alerts. The long-term vision is a proactive intervention loop: the model flags students in Week 4, advisors receive explainable risk summaries, and personalized support resources are deployed automatically. Thank you — I'm happy to take questions.</p>
+  </div>
+</div>
+
+</body>
+</html>

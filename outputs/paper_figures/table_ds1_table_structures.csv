@@ -1,0 +1,8 @@
+﻿Tablo,Satır,Sütun,Birincil Anahtar (PK),Yabancı Anahtar (FK),Açıklama
+courses,22,3,"code_module, code_presentation",—,Modül ve sunum bilgileri (7 modül × 4 dönem). module_presentation_length: ders süresi (gün).
+assessments,206,6,id_assessment,"code_module, code_presentation","Değerlendirme tanımları. assessment_type ∈ {TMA, CMA, Exam}. weight: ağırlık yüzdesi. date: gün."
+vle,6.364,6,id_site,"code_module, code_presentation","VLE kaynakları. activity_type: 20 farklı kaynak türü (oucontent, forumng, vb.). week_from/to: hafta aralığı."
+studentInfo,32.593,12,"code_module, code_presentation, id_student",—,"Öğrenci demografik bilgileri. gender, region (13), highest_education (5), imd_band (10), age_band (3), disability. final_result: HEDEF."
+studentRegistration,32.593,5,"code_module, code_presentation, id_student",—,Kayıt/çekilme tarihleri. date_registration: ders başlangıcına göre gün. date_unregistration: çekilme günü (%69 null).
+studentAssessment,173.912,5,"id_assessment, id_student",id_assessment,Öğrenci değerlendirme sonuçları. score [0–100] (173 null). date_submitted: teslim günü. is_banked: aktarma.
+studentVle,10.655.280,6,"code_module, code_presentation, id_student, id_site, date",id_site,VLE tıklama günlüğü. sum_click: günlük tıklama. date: ders başlangıcına göre gün (negatif = ders öncesi).

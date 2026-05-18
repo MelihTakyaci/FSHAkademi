@@ -1,0 +1,34 @@
+Değişken,Türkçe Karşılık,Grup,Tür,Değerler / Aralık,Açıklama,Modelleme Rolü,Erken Uyarı Uygunluğu,Etik Risk
+school,Okul,Demografik,Kategorik,"GP, MS",Öğrencinin kayıtlı olduğu okul,Özellik,Uygun,Düşük
+sex,Cinsiyet,Demografik,Kategorik,"F, M",Öğrencinin cinsiyeti,Özellik,Uygun,Yüksek
+age,Yaş,Demografik,Sayısal,15-22,Öğrencinin yaşı,Özellik,Uygun,Düşük
+address,Adres Türü,Demografik,Kategorik,"U (Kent), R (Kır)",Ev adresi türü,Özellik,Uygun,Orta
+famsize,Aile Büyüklüğü,Ailesel,Kategorik,"LE3 (≤3), GT3 (>3)",Aile büyüklüğü,Özellik,Uygun,Düşük
+Pstatus,Ebeveyn Durumu,Ailesel,Kategorik,"T (Birlikte), A (Ayrı)",Ebeveynlerin birlikte yaşama durumu,Özellik,Uygun,Orta
+Medu,Anne Eğitimi,Sosyoekonomik,Ordinal,0-4,"Annenin eğitim düzeyi (0=yok, 4=yükseköğretim)",Özellik,Uygun,Yüksek
+Fedu,Baba Eğitimi,Sosyoekonomik,Ordinal,0-4,"Babanın eğitim düzeyi (0=yok, 4=yükseköğretim)",Özellik,Uygun,Yüksek
+Mjob,Anne Mesleği,Sosyoekonomik,Kategorik,"teacher, health, services, at_home, other",Annenin mesleği,Özellik,Uygun,Orta
+Fjob,Baba Mesleği,Sosyoekonomik,Kategorik,"teacher, health, services, at_home, other",Babanın mesleği,Özellik,Uygun,Orta
+reason,Okul Tercih Nedeni,Demografik,Kategorik,"home, reputation, course, other",Okul tercih sebebi,Özellik,Uygun,Düşük
+guardian,Veli,Ailesel,Kategorik,"mother, father, other",Yasal veli,Özellik,Uygun,Düşük
+traveltime,Yolculuk Süresi,Demografik,Ordinal,1-4,Evden okula ulaşım süresi,Özellik,Uygun,Düşük
+studytime,Haftalık Ders Çalışma,Davranışsal,Ordinal,1-4,Haftalık ders çalışma süresi,Özellik,Uygun,Düşük
+failures,Geçmiş Başarısızlık,Akademik geçmiş,Sayısal,0-4,Geçmiş yıllarda kalma sayısı,Özellik,Uygun,Düşük
+schoolsup,Okul Desteği,Akademik destek,Kategorik,"yes, no",Okul tarafından ek eğitim desteği,Özellik,Uygun,Düşük
+famsup,Aile Desteği,Ailesel,Kategorik,"yes, no",Aileden eğitim desteği,Özellik,Uygun,Düşük
+paid,Ücretli Ders,Sosyoekonomik,Kategorik,"yes, no",Ders konusunda ücretli ek ders,Özellik,Uygun,Orta
+activities,Etkinlikler,Davranışsal,Kategorik,"yes, no",Ders dışı etkinliklere katılım,Özellik,Uygun,Düşük
+nursery,Anaokulu,Akademik geçmiş,Kategorik,"yes, no",Anaokuluna gitmiş olma,Özellik,Uygun,Düşük
+higher,Yükseköğretim İsteği,Davranışsal,Kategorik,"yes, no",Yükseköğretim hedefi,Özellik,Uygun,Düşük
+internet,İnternet Erişimi,Sosyoekonomik,Kategorik,"yes, no",Evde internet erişimi,Özellik,Uygun,Orta
+romantic,Romantik İlişki,Davranışsal,Kategorik,"yes, no",Romantik ilişki durumu,Özellik,Uygun,Düşük
+famrel,Aile İlişki Kalitesi,Ailesel,Ordinal,1-5,Aile ilişkilerinin kalitesi,Özellik,Uygun,Düşük
+freetime,Boş Zaman,Davranışsal,Ordinal,1-5,Okul sonrası boş zaman miktarı,Özellik,Uygun,Düşük
+goout,Arkadaşlarla Çıkma,Davranışsal,Ordinal,1-5,Arkadaşlarla dışarı çıkma sıklığı,Özellik,Uygun,Düşük
+Dalc,Hafta İçi Alkol,Davranışsal,Ordinal,1-5,Hafta içi alkol tüketimi,Özellik,Uygun,Düşük
+Walc,Hafta Sonu Alkol,Davranışsal,Ordinal,1-5,Hafta sonu alkol tüketimi,Özellik,Uygun,Düşük
+health,Sağlık Durumu,Davranışsal,Ordinal,1-5,Mevcut sağlık durumu,Özellik,Uygun,Düşük
+absences,Devamsızlık,Davranışsal,Sayısal,0-93,Devamsızlık sayısı,Özellik,Uygun,Düşük
+G1,1. Dönem Notu,Ara notlar / sızıntı riski,Sayısal,0-20,Birinci dönem notu,Özellik (T1+),T1 sonrası,Düşük
+G2,2. Dönem Notu,Ara notlar / sızıntı riski,Sayısal,0-20,İkinci dönem notu,Özellik (T2),T2 sonrası,Düşük
+G3,Final Notu,Hedef değişken,Sayısal,0-20,Final notu (hedef),Hedef,Tahmin edilen,Düşük

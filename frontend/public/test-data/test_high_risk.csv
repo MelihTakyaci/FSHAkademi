@@ -1,0 +1,9 @@
+id_student,code_module,total_clicks,total_sessions,n_submissions,mean_score,num_of_prev_attempts,studied_credits,imd_band_ord,education_ord,age_ord,is_female,has_disability,reg_days_before_start,late_ratio,activity_entropy,clicks_trend_slope
+50001,FFF,12,1,0,0.0,2,180,9,0,2,0,1,-10,0.0,0.1,-5.0
+50002,GGG,30,2,0,0.0,1,150,8,1,1,0,0,3,0.0,0.2,-4.2
+50003,FFF,65,3,1,18.0,2,120,9,0,2,1,1,0,1.0,0.5,-3.5
+50004,GGG,8,1,0,0.0,0,120,7,1,1,0,0,-5,0.0,0.1,-6.0
+50005,FFF,40,2,1,25.0,1,180,8,0,2,0,1,10,0.8,0.3,-2.8
+50006,GGG,95,5,1,32.0,2,120,9,1,1,1,0,12,0.7,0.6,-1.9
+50007,FFF,18,1,0,0.0,1,150,8,0,2,0,1,2,0.0,0.15,-5.5
+50008,GGG,55,3,1,22.0,0,120,7,1,1,0,0,7,0.9,0.4,-3.0

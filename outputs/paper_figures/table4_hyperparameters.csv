@@ -1,0 +1,10 @@
+﻿Parametre,Açıklama,Değer
+learning_rate,Öğrenme oranı,0.011108
+max_depth,Maksimum ağaç derinliği,6
+min_child_weight,Minimum yaprak ağırlığı,15
+subsample,Satır alt-örnekleme oranı,0.6473
+colsample_bytree,Özellik alt-örnekleme oranı,0.7117
+reg_alpha,L1 düzenlileştirme (α),0.001303
+reg_lambda,L2 düzenlileştirme (λ),3.9157
+gamma,Min. kayıp azalması (γ),4.5986
+n_estimators,Ağaç sayısı (erken durma ile),2000

@@ -1,0 +1,69 @@
+feature
+num_of_prev_attempts
+studied_credits
+imd_band_ord
+education_ord
+age_ord
+is_female
+has_disability
+region_East Anglian Region
+region_East Midlands Region
+region_Ireland
+region_London Region
+region_North Region
+region_North Western Region
+region_Scotland
+region_South East Region
+region_South Region
+region_South West Region
+region_Wales
+region_West Midlands Region
+region_Yorkshire Region
+reg_days_before_start
+module_presentation_length
+total_clicks
+total_sessions
+total_resources
+mean_clicks_per_day
+max_clicks_day
+std_clicks
+clicks_dataplus
+clicks_dualpane
+clicks_externalquiz
+clicks_forumng
+clicks_glossary
+clicks_homepage
+clicks_htmlactivity
+clicks_oucollaborate
+clicks_oucontent
+clicks_ouelluminate
+clicks_ouwiki
+clicks_page
+clicks_questionnaire
+clicks_quiz
+clicks_resource
+clicks_sharedsubpage
+clicks_subpage
+clicks_url
+activity_entropy
+n_activity_types
+clicks_week_0
+clicks_week_1
+clicks_week_2
+clicks_trend_slope
+pre_course_clicks
+pre_course_days
+n_submissions
+mean_score
+std_score
+min_score
+max_score
+mean_weighted_score
+mean_submission_delta
+n_late_submissions
+n_banked
+late_ratio
+TMA_count
+TMA_mean_score
+CMA_count
+CMA_mean_score

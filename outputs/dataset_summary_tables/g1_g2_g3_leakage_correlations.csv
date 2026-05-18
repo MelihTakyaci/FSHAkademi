@@ -1,0 +1,5 @@
+Veri Seti,"Corr(G1,G3)","Corr(G2,G3)","Corr(G1,G2)",N (G3>0),Yorum
+Matematik,0.892,0.966,0.902,357,Çok yüksek korelasyon - zaman senaryosu gerekli
+Matematik (tümü),0.801,0.905,0.852,395,G3=0 dahil
+Portekizce,0.866,0.934,0.881,634,Çok yüksek korelasyon - zaman senaryosu gerekli
+Portekizce (tümü),0.826,0.919,0.865,649,G3=0 dahil

@@ -1,0 +1,5 @@
+cutoff_day,vle_max_date_used,vle_post_cutoff_rows_excluded,assess_max_submit_date_used,assess_post_cutoff_rows_excluded,final_result_in_features,n_features,n_samples,at_risk_ratio,leakage_detected
+7,7,9334127,7,171003,False,68,32593,0.527966127696131,False
+14,14,8835503,14,168325,False,69,32593,0.527966127696131,False
+30,30,7674705,30,147390,False,71,32593,0.527966127696131,False
+60,60,6156024,60,119168,False,76,32593,0.527966127696131,False

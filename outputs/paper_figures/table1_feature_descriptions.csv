@@ -1,0 +1,35 @@
+﻿Kategori,Özellik,Açıklama,Tür,Kaynak Tablo
+Demografik,num_of_prev_attempts,Önceki deneme sayısı,Sayısal,student_info
+Demografik,studied_credits,Alınan kredi miktarı,Sayısal,student_info
+Demografik,imd_band_ord,IMD yoksunluk bandı (ordinal),Ordinal [0–10],student_info
+Demografik,education_ord,Eğitim düzeyi (ordinal),Ordinal [0–4],student_info
+Demografik,age_ord,Yaş bandı (ordinal),Ordinal [0–2],student_info
+Demografik,is_female,Cinsiyet (kadın = 1),İkili,student_info
+Demografik,has_disability,Engellilik durumu,İkili,student_info
+Bölge,region_*,Bölge one-hot kodlaması (13 bölge),İkili,student_info
+Kayıt,reg_days_before_start,Kayıt-ders başlangıç farkı (gün),Sayısal,student_registration
+Kayıt,module_presentation_length,Modül sunum süresi (gün),Sayısal,courses
+VLE Toplam,total_clicks,Toplam VLE tıklama sayısı,Sayısal,student_vle
+VLE Toplam,total_sessions,Toplam oturum (farklı gün) sayısı,Sayısal,student_vle
+VLE Toplam,total_resources,Erişilen benzersiz kaynak sayısı,Sayısal,student_vle
+VLE Toplam,mean_clicks_per_day,Günlük ortalama tıklama,Sayısal,student_vle
+VLE Toplam,max_clicks_day,Tek günde maksimum tıklama,Sayısal,student_vle
+VLE Toplam,std_clicks,Günlük tıklama standart sapması,Sayısal,student_vle
+VLE Kaynak,clicks_{resource_type},"Kaynak türüne göre tıklama (oucontent, forumng, vb.)",Sayısal,student_vle + vle
+VLE Haftalık,clicks_week_{0–N},Haftalık tıklama sayısı (kesit bağımlı),Sayısal,student_vle
+VLE İleri,activity_entropy,Aktivite türü Shannon entropisi,Sayısal [0–∞),student_vle
+VLE İleri,n_activity_types,Kullanılan farklı aktivite türü,Sayısal,student_vle
+VLE İleri,clicks_trend_slope,Haftalık tıklama trend eğimi (OLS),Sayısal,student_vle
+VLE İleri,pre_course_clicks,Ders başlamadan önceki tıklamalar,Sayısal,student_vle
+VLE İleri,pre_course_days,Ders öncesi aktif gün sayısı,Sayısal,student_vle
+Assessment,n_submissions,Teslim edilen değerlendirme sayısı,Sayısal,student_assessment
+Assessment,mean_score,Ortalama değerlendirme puanı,Sayısal [0–100],student_assessment
+Assessment,std_score,Puan standart sapması,Sayısal,student_assessment
+Assessment,min_score / max_score,Minimum / maksimum puan,Sayısal,student_assessment
+Assessment,mean_weighted_score,Ağırlıklı ortalama puan,Sayısal,student_assessment + assessments
+Assessment,mean_submission_delta,Ort. teslim farkı (son tarih — teslim),Sayısal (gün),student_assessment + assessments
+Assessment,n_late_submissions,Geç teslim sayısı,Sayısal,student_assessment + assessments
+Assessment,late_ratio,Geç teslim oranı,Sayısal [0–1],student_assessment + assessments
+Assessment,n_banked,Önceki dönemden aktarılan değerlendirme,Sayısal,student_assessment
+Assessment,TMA_count / TMA_mean_score,TMA sayısı / TMA ortalama puanı,Sayısal,student_assessment + assessments
+Assessment,CMA_count / CMA_mean_score,CMA sayısı / CMA ortalama puanı,Sayısal,student_assessment + assessments

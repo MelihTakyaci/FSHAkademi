@@ -1,0 +1,17 @@
+\begin{table}
+\caption{OULAD Veri Seti Tablo Yapıları}
+\label{tab:oulad_tables}
+\begin{tabular}{lrrllp{7cm}}
+\toprule
+Tablo & Satır & Sütun & Birincil Anahtar (PK) & Yabancı Anahtar (FK) & Açıklama \\
+\midrule
+courses & 22 & 3 & code\_module, code\_presentation & — & Modül ve sunum bilgileri (7 modül × 4 dönem). module\_presentation\_length: ders süresi (gün). \\
+assessments & 206 & 6 & id\_assessment & code\_module, code\_presentation & Değerlendirme tanımları. assessment\_type ∈ \{TMA, CMA, Exam\}. weight: ağırlık yüzdesi. date: gün. \\
+vle & 6.364 & 6 & id\_site & code\_module, code\_presentation & VLE kaynakları. activity\_type: 20 farklı kaynak türü (oucontent, forumng, vb.). week\_from/to: hafta aralığı. \\
+studentInfo & 32.593 & 12 & code\_module, code\_presentation, id\_student & — & Öğrenci demografik bilgileri. gender, region (13), highest\_education (5), imd\_band (10), age\_band (3), disability. final\_result: HEDEF. \\
+studentRegistration & 32.593 & 5 & code\_module, code\_presentation, id\_student & — & Kayıt/çekilme tarihleri. date\_registration: ders başlangıcına göre gün. date\_unregistration: çekilme günü (\%69 null). \\
+studentAssessment & 173.912 & 5 & id\_assessment, id\_student & id\_assessment & Öğrenci değerlendirme sonuçları. score [0–100] (173 null). date\_submitted: teslim günü. is\_banked: aktarma. \\
+studentVle & 10.655.280 & 6 & code\_module, code\_presentation, id\_student, id\_site, date & id\_site & VLE tıklama günlüğü. sum\_click: günlük tıklama. date: ders başlangıcına göre gün (negatif = ders öncesi). \\
+\bottomrule
+\end{tabular}
+\end{table}

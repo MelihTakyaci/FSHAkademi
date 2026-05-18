@@ -1,0 +1,44 @@
+\begin{table}
+\caption{OULAD Veri Setinden Türetilen Özellikler}
+\label{tab:features}
+\begin{tabular}{llp{5.5cm}ll}
+\toprule
+Kategori & Özellik & Açıklama & Tür & Kaynak Tablo \\
+\midrule
+Demografik & num\_of\_prev\_attempts & Önceki deneme sayısı & Sayısal & student\_info \\
+Demografik & studied\_credits & Alınan kredi miktarı & Sayısal & student\_info \\
+Demografik & imd\_band\_ord & IMD yoksunluk bandı (ordinal) & Ordinal [0–10] & student\_info \\
+Demografik & education\_ord & Eğitim düzeyi (ordinal) & Ordinal [0–4] & student\_info \\
+Demografik & age\_ord & Yaş bandı (ordinal) & Ordinal [0–2] & student\_info \\
+Demografik & is\_female & Cinsiyet (kadın = 1) & İkili & student\_info \\
+Demografik & has\_disability & Engellilik durumu & İkili & student\_info \\
+Bölge & region\_* & Bölge one-hot kodlaması (13 bölge) & İkili & student\_info \\
+Kayıt & reg\_days\_before\_start & Kayıt-ders başlangıç farkı (gün) & Sayısal & student\_registration \\
+Kayıt & module\_presentation\_length & Modül sunum süresi (gün) & Sayısal & courses \\
+VLE Toplam & total\_clicks & Toplam VLE tıklama sayısı & Sayısal & student\_vle \\
+VLE Toplam & total\_sessions & Toplam oturum (farklı gün) sayısı & Sayısal & student\_vle \\
+VLE Toplam & total\_resources & Erişilen benzersiz kaynak sayısı & Sayısal & student\_vle \\
+VLE Toplam & mean\_clicks\_per\_day & Günlük ortalama tıklama & Sayısal & student\_vle \\
+VLE Toplam & max\_clicks\_day & Tek günde maksimum tıklama & Sayısal & student\_vle \\
+VLE Toplam & std\_clicks & Günlük tıklama standart sapması & Sayısal & student\_vle \\
+VLE Kaynak & clicks\_\{resource\_type\} & Kaynak türüne göre tıklama (oucontent, forumng, vb.) & Sayısal & student\_vle + vle \\
+VLE Haftalık & clicks\_week\_\{0–N\} & Haftalık tıklama sayısı (kesit bağımlı) & Sayısal & student\_vle \\
+VLE İleri & activity\_entropy & Aktivite türü Shannon entropisi & Sayısal [0–∞) & student\_vle \\
+VLE İleri & n\_activity\_types & Kullanılan farklı aktivite türü & Sayısal & student\_vle \\
+VLE İleri & clicks\_trend\_slope & Haftalık tıklama trend eğimi (OLS) & Sayısal & student\_vle \\
+VLE İleri & pre\_course\_clicks & Ders başlamadan önceki tıklamalar & Sayısal & student\_vle \\
+VLE İleri & pre\_course\_days & Ders öncesi aktif gün sayısı & Sayısal & student\_vle \\
+Assessment & n\_submissions & Teslim edilen değerlendirme sayısı & Sayısal & student\_assessment \\
+Assessment & mean\_score & Ortalama değerlendirme puanı & Sayısal [0–100] & student\_assessment \\
+Assessment & std\_score & Puan standart sapması & Sayısal & student\_assessment \\
+Assessment & min\_score / max\_score & Minimum / maksimum puan & Sayısal & student\_assessment \\
+Assessment & mean\_weighted\_score & Ağırlıklı ortalama puan & Sayısal & student\_assessment + assessments \\
+Assessment & mean\_submission\_delta & Ort. teslim farkı (son tarih — teslim) & Sayısal (gün) & student\_assessment + assessments \\
+Assessment & n\_late\_submissions & Geç teslim sayısı & Sayısal & student\_assessment + assessments \\
+Assessment & late\_ratio & Geç teslim oranı & Sayısal [0–1] & student\_assessment + assessments \\
+Assessment & n\_banked & Önceki dönemden aktarılan değerlendirme & Sayısal & student\_assessment \\
+Assessment & TMA\_count / TMA\_mean\_score & TMA sayısı / TMA ortalama puanı & Sayısal & student\_assessment + assessments \\
+Assessment & CMA\_count / CMA\_mean\_score & CMA sayısı / CMA ortalama puanı & Sayısal & student\_assessment + assessments \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -5,6 +5,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertTriangle } from "lucide-react";
 import { BatchInference } from "@/components/inference/batch-inference";
 import { RealtimeInference } from "@/components/inference/realtime-inference";
+import { SamplePredictions } from "@/components/inference/sample-predictions";
+import { Separator } from "@/components/ui/separator";
 
 export default function InferencePage() {
   return (
@@ -12,7 +14,7 @@ export default function InferencePage() {
       <section className="space-y-1">
         <h1 className="text-3xl font-bold tracking-tight">Risk Tahmini</h1>
         <p className="text-muted-foreground">
-          Toplu Excel/CSV testi veya bireysel form üzerinden erken uyarı tahmin sonuçları
+          Örnek profiller, toplu Excel/CSV testi veya bireysel form üzerinden erken uyarı tahmin sonuçları
         </p>
       </section>
 
@@ -23,20 +25,28 @@ export default function InferencePage() {
         </AlertDescription>
       </Alert>
 
-      <Tabs defaultValue="batch" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="batch">Toplu Test (Excel/CSV)</TabsTrigger>
-          <TabsTrigger value="realtime">Bireysel Tahmin</TabsTrigger>
-        </TabsList>
+      {/* Sample Predictions */}
+      <SamplePredictions />
 
-        <TabsContent value="batch">
-          <BatchInference />
-        </TabsContent>
+      <Separator />
 
-        <TabsContent value="realtime">
-          <RealtimeInference />
-        </TabsContent>
-      </Tabs>
+      {/* Tabs for batch/realtime */}
+      <div data-tour="inference-tabs">
+        <Tabs defaultValue="batch" className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="batch">Toplu Test (Excel/CSV)</TabsTrigger>
+            <TabsTrigger value="realtime">Bireysel Tahmin</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="batch">
+            <BatchInference />
+          </TabsContent>
+
+          <TabsContent value="realtime">
+            <RealtimeInference />
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 }

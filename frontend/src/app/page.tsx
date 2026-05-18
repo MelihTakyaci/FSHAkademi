@@ -26,7 +26,7 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
       {/* Hero */}
-      <section className="space-y-3">
+      <section className="space-y-3" data-tour="hero">
         <h1 className="text-3xl font-bold tracking-tight">Akademik Erken Uyarı Sistemi</h1>
         <p className="max-w-3xl text-muted-foreground">
           OULAD öğrenme analitiği verileri kullanılarak öğrencilerin akademik risk
@@ -42,7 +42,7 @@ export default function DashboardPage() {
       </section>
 
       {/* Dataset Stats */}
-      <section className="space-y-3">
+      <section className="space-y-3" data-tour="dataset-stats">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Veri Seti: OULAD</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard title="Öğrenci-Ders Kaydı" value={datasetStats.studentRecords.toLocaleString("tr-TR")} subtitle="7 modül, 4 dönem" icon={<Users className="h-5 w-5" />} />
@@ -53,7 +53,7 @@ export default function DashboardPage() {
       </section>
 
       {/* Champion Model */}
-      <section className="space-y-3">
+      <section className="space-y-3" data-tour="champion-model">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Şampiyon Model</h2>
         <Card className="border-2 border-primary/20">
           <CardHeader className="pb-3">

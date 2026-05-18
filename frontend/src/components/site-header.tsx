@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, BarChart3, Brain, BookOpen } from "lucide-react";
+import { GraduationCap, BarChart3, Brain, BookOpen, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTour } from "@/components/tutorial/tour-provider";
 
 const NAV = [
   { href: "/", label: "Genel Bakış", icon: GraduationCap },
@@ -14,6 +15,7 @@ const NAV = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { startTour, isActive } = useTour();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
@@ -45,6 +47,17 @@ export function SiteHeader() {
             );
           })}
         </nav>
+
+        <div className="ml-auto">
+          <button
+            onClick={startTour}
+            disabled={isActive}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            title="Rehberi Başlat"
+          >
+            <HelpCircle className="h-4.5 w-4.5" />
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -33,7 +33,7 @@ export default function PerformancePage() {
       </section>
 
       {/* Line Charts */}
-      <section className="space-y-3">
+      <section className="space-y-3" data-tour="metric-charts">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Metrik Evrimi</h2>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
@@ -56,7 +56,7 @@ export default function PerformancePage() {
       </section>
 
       {/* Model Comparison */}
-      <section className="space-y-3">
+      <section className="space-y-3" data-tour="model-comparison">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Model Karşılaştırması</h2>
         <div className="flex flex-wrap items-center gap-2">
           {cutoffLabels.map((c) => (
